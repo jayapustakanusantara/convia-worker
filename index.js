@@ -189,6 +189,9 @@ app.post("/convia", async (req, res) => {
       "REKAP LIVE",
       "REKAP PO",
       "REKAP BBW",
+      "REKAP BBW SEKARANG",
+      "REKAP BBW KL",
+      "REKAP BBW BANDUNG",
       "REKAP BBW JOGJA",
       "REKAP BBW ICE",
       "REKAP BBW GI",
@@ -236,7 +239,11 @@ app.post("/convia", async (req, res) => {
     const recapTypeByCommand = {
       "REKAP LIVE": "LIVE",
       "REKAP PO": "PO",
-      "REKAP BBW": "BBW",
+      // The legacy token type BBW stays with Bandung; only the command moves.
+      "REKAP BBW": "BBW_KL",
+      "REKAP BBW SEKARANG": "BBW_KL",
+      "REKAP BBW KL": "BBW_KL",
+      "REKAP BBW BANDUNG": "BBW",
       "REKAP BBW JOGJA": "BBW_JOGJA",
       "REKAP BBW ICE": "BBW_ICE",
       "REKAP BBW GI": "BBW_GI",
@@ -562,7 +569,7 @@ async function start() {
 
   app.listen(PORT, "0.0.0.0", () => {
     console.log(
-      `[HTTP] convia-worker listening on ${PORT}`
+      `[HTTP] convia-worker listening on ${PORT} | REKAP_BBW_BANDUNG_KL_V1`
     );
   });
 
